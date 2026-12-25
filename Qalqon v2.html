@@ -1,0 +1,3569 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Qalqon — raqamli firibgarlik va kiberxavfsizlikni tekshirish platformasi">
+  <title>Qalqon — Raqamli xavfsizlik</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;800&family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b1424;
+      --surface: #111e32;
+      --surface-2: #17263d;
+      --surface-3: #0e192b;
+      --text: #edf5ff;
+      --muted: #9eb0c8;
+      --line: #263b57;
+      --accent: #36c5c1;
+      --accent-dark: #1e9f9b;
+      --accent-text: #062426;
+      --danger: #ff7167;
+      --warning: #f3b74b;
+      --success: #5ed494;
+      --white: #fff;
+      --shadow: 0 25px 70px rgba(0,0,0,.22);
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    :root[data-theme="light"] {
+      --bg: #eef3f6;
+      --surface: #fff;
+      --surface-2: #f4f7f9;
+      --surface-3: #e8eef2;
+      --text: #14213d;
+      --muted: #5a6880;
+      --line: #d0dbe4;
+      --accent: #0b8f8b;
+      --accent-dark: #087673;
+      --accent-text: #fff;
+      --danger: #c83c34;
+      --warning: #a36b12;
+      --success: #2b8154;
+      --shadow: 0 25px 70px rgba(20,33,61,.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 50% -10%, rgba(54,197,193,.12), transparent 35%),
+        var(--bg);
+      color: var(--text);
+      font: 16px/1.6 var(--sans);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .13;
+      background-image:
+        linear-gradient(45deg, transparent 46%, var(--accent) 47%, transparent 49%),
+        linear-gradient(-45deg, transparent 46%, var(--accent) 47%, transparent 49%);
+      background-size: 70px 70px;
+      mask-image: linear-gradient(to bottom, black, transparent 65%);
+      z-index: -1;
+    }
+
+    button,
+    textarea,
+    input,
+    select {
+      font: inherit;
+    }
+
+    button {
+      border: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 32px));
+      margin: auto;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(18px);
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+    }
+
+    .nav-inner {
+      min-height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 11px;
+      background: color-mix(in srgb, var(--accent) 15%, transparent);
+      color: var(--accent);
+    }
+
+    .brand-icon svg {
+      width: 23px;
+      height: 23px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-links a {
+      padding: 9px 13px;
+      border-radius: 9px;
+      color: var(--muted);
+      font-size: 14px;
+      transition: .2s;
+    }
+
+    .nav-links a:hover {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 7px;
+    }
+
+    .theme-btn,
+    .menu-btn {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .menu-btn {
+      display: none;
+    }
+
+    .hero {
+      padding: 80px 0 50px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0,1.05fr) minmax(350px,.95fr);
+      align-items: center;
+      gap: 55px;
+    }
+
+    .badge {
+      width: fit-content;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 11px;
+      border: 1px solid color-mix(in srgb,var(--accent) 30%,var(--line));
+      border-radius: 999px;
+      background: color-mix(in srgb,var(--accent) 9%,transparent);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .badge span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 5px color-mix(in srgb,var(--accent) 12%,transparent);
+    }
+
+    h1 {
+      margin: 20px 0 18px;
+      max-width: 720px;
+      font: 700 clamp(43px,6vw,72px)/1.02 var(--serif);
+      letter-spacing: -2px;
+    }
+
+    .hero-text {
+      max-width: 650px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .primary-btn,
+    .secondary-btn {
+      padding: 13px 19px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: .2s;
+    }
+
+    .primary-btn {
+      background: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .primary-btn:hover {
+      background: var(--accent-dark);
+      transform: translateY(-2px);
+    }
+
+    .secondary-btn {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--text);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 14px;
+      margin-top: 35px;
+    }
+
+    .stat {
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: var(--surface);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 27px;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .section {
+      padding: 75px 0;
+      scroll-margin-top: 80px;
+    }
+
+    .section-heading {
+      margin-bottom: 27px;
+    }
+
+    .section-heading h2,
+    .section-title h2 {
+      margin: 0 0 8px;
+      font: 700 clamp(30px,5vw,45px)/1.1 var(--serif);
+    }
+
+    .section-heading p,
+    .section-title p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .checker {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(5,1fr);
+      gap: 7px;
+      margin-bottom: 18px;
+    }
+
+    .tab {
+      padding: 12px 7px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .tab.active {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .input-label {
+      display: block;
+      margin-bottom: 7px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    textarea,
+    input[type="text"],
+    input[type="password"],
+    input[type="email"],
+    input[type="search"] {
+      width: 100%;
+      padding: 15px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      outline: none;
+      background: var(--surface-3);
+      color: var(--text);
+    }
+
+    textarea {
+      min-height: 145px;
+      resize: vertical;
+    }
+
+    textarea:focus,
+    input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px color-mix(in srgb,var(--accent) 12%,transparent);
+    }
+
+    .checker-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      margin-top: 12px;
+    }
+
+    .examples {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .example {
+      padding: 6px 10px;
+      border: 1px dashed var(--line);
+      border-radius: 8px;
+      background: transparent;
+      color: var(--text);
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .check-btn {
+      flex-shrink: 0;
+      min-width: 150px;
+      padding: 13px 20px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: var(--accent-text);
+      cursor: pointer;
+      font-weight: 800;
+    }
+
+    .check-btn:disabled {
+      opacity: .65;
+      cursor: wait;
+    }
+
+    #result {
+      margin-top: 18px;
+    }
+
+    .result {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--surface-2);
+    }
+
+    .result-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 20px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .result-title {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .result-icon {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: color-mix(in srgb,var(--result-color) 14%,transparent);
+      color: var(--result-color);
+      font-size: 21px;
+    }
+
+    .result-title h3 {
+      margin: 0;
+      font-size: 21px;
+    }
+
+    .result-title p {
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .score {
+      min-width: 90px;
+      text-align: right;
+    }
+
+    .score strong {
+      display: block;
+      color: var(--result-color);
+      font-size: 28px;
+    }
+
+    .score span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .score-bar {
+      height: 8px;
+      margin: 0 20px;
+      overflow: hidden;
+      border-radius: 99px;
+      background: var(--line);
+    }
+
+    .score-bar i {
+      display: block;
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--result-color);
+      transition: width .8s ease;
+    }
+
+    .result-body {
+      padding: 20px;
+    }
+
+    .findings {
+      display: grid;
+      gap: 9px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .finding {
+      display: grid;
+      grid-template-columns: 24px minmax(0,1fr);
+      gap: 8px;
+      align-items: start;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--surface);
+    }
+
+    .finding-icon {
+      color: var(--finding-color);
+      font-weight: 900;
+    }
+
+    .advice {
+      margin-top: 16px;
+      padding: 14px;
+      border-left: 4px solid var(--result-color);
+      border-radius: 8px;
+      background: color-mix(in srgb,var(--result-color) 8%,var(--surface));
+    }
+
+    .loading {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--surface-2);
+    }
+
+    .loading-line {
+      height: 9px;
+      margin: 9px 0;
+      border-radius: 99px;
+      background: linear-gradient(90deg,var(--line),var(--accent),var(--line));
+      background-size: 200% 100%;
+      animation: loading 1.3s infinite;
+    }
+
+    @keyframes loading {
+      to {
+        background-position: -200% 0;
+      }
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 14px;
+    }
+
+    .card {
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: var(--surface);
+      transition: .2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: color-mix(in srgb,var(--accent) 50%,var(--line));
+    }
+
+    .card-icon {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 14px;
+      border-radius: 11px;
+      background: color-mix(in srgb,var(--accent) 12%,transparent);
+      color: var(--accent);
+      font-size: 19px;
+    }
+
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 18px;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* BANKLAR BO'LIMI */
+    .bank-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+      align-items: center;
+    }
+
+    .bank-search {
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .bank-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      padding: 10px 14px;
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 700;
+      transition: .2s;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent-text);
+      background: var(--accent);
+    }
+
+    .banks-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .bank-card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      background: var(--surface);
+      cursor: pointer;
+      text-align: left;
+      transition: .2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bank-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      box-shadow: 0 0 22px color-mix(in srgb, var(--accent) 18%, transparent);
+    }
+
+    .bank-card-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .bank-logo {
+      width: 50px;
+      height: 50px;
+      border-radius: 6px;
+      display: grid;
+      place-items: center;
+      font-family: var(--mono);
+      font-weight: 800;
+      font-size: 15px;
+      color: #fff;
+      flex-shrink: 0;
+      letter-spacing: -0.5px;
+      border: 1px solid rgba(255,255,255,.15);
+    }
+
+    .bank-name-wrap {
+      min-width: 0;
+    }
+
+    .bank-name {
+      font-family: var(--mono);
+      font-weight: 800;
+      font-size: 15px;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .bank-domain {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--accent);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .bank-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      padding-top: 10px;
+      font-family: var(--mono);
+    }
+
+    .bank-badge {
+      padding: 2px 7px;
+      border-radius: 3px;
+      font-size: 11px;
+      background: color-mix(in srgb, var(--accent) 12%, transparent);
+      color: var(--accent);
+      border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--line));
+    }
+
+    /* BANK MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .75);
+      backdrop-filter: blur(6px);
+      z-index: 999;
+      display: none;
+      place-items: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: grid;
+    }
+
+    .modal-box {
+      width: min(560px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--accent);
+      border-radius: 4px;
+      box-shadow: 0 0 40px color-mix(in srgb, var(--accent) 20%, transparent);
+      padding: 24px;
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 34px;
+      height: 34px;
+      border-radius: 3px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 18px;
+      display: grid;
+      place-items: center;
+    }
+
+    .modal-close:hover {
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 18px;
+      padding-right: 40px;
+    }
+
+    .modal-header h3 {
+      margin: 0;
+      font-family: var(--mono);
+      font-size: 22px;
+    }
+
+    .modal-header p {
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .modal-section-title {
+      font-family: var(--mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--muted);
+      margin: 18px 0 8px;
+    }
+
+    .modal-links {
+      display: grid;
+      gap: 8px;
+    }
+
+    .modal-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      font-family: var(--mono);
+      font-size: 13px;
+      transition: .2s;
+    }
+
+    .modal-link:hover {
+      border-color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 8%, var(--surface-2));
+    }
+
+    .modal-link-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .modal-link-val {
+      color: var(--accent);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .rules {
+      display: grid;
+      grid-template-columns: repeat(2,1fr);
+      gap: 14px;
+    }
+
+    .rule {
+      display: flex;
+      gap: 15px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: var(--surface);
+    }
+
+    .rule-number {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: var(--accent);
+      color: var(--accent-text);
+      font-weight: 800;
+    }
+
+    .rule strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .rule span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .emergency {
+      padding: 30px;
+      border: 1px solid color-mix(in srgb,var(--danger) 25%,var(--line));
+      border-radius: 20px;
+      background:
+        radial-gradient(circle at 100% 0%,color-mix(in srgb,var(--danger) 10%,transparent),transparent 35%),
+        var(--surface);
+    }
+
+    .emergency-title {
+      display: flex;
+      align-items: flex-start;
+      gap: 15px;
+    }
+
+    .danger-icon {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      border-radius: 13px;
+      background: color-mix(in srgb,var(--danger) 13%,transparent);
+      color: var(--danger);
+      font-size: 23px;
+    }
+
+    .emergency h2 {
+      margin: 0;
+      font: 700 30px var(--serif);
+    }
+
+    .emergency p {
+      margin: 5px 0 0;
+      color: var(--muted);
+    }
+
+    .emergency-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .emergency-card {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: var(--surface-2);
+    }
+
+    .emergency-card strong {
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .emergency-card span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .danger-button {
+      margin-top: 20px;
+      padding: 14px 18px;
+      border-radius: 10px;
+      background: var(--danger);
+      color: #fff;
+      cursor: pointer;
+      font-weight: 800;
+    }
+
+    .recent {
+      display: grid;
+      gap: 8px;
+    }
+
+    .recent-empty {
+      padding: 20px;
+      border: 1px dashed var(--line);
+      border-radius: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .recent-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      padding: 13px 15px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: var(--surface);
+    }
+
+    .recent-info {
+      min-width: 0;
+    }
+
+    .recent-info strong {
+      display: block;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .recent-info span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .recent-score {
+      font-weight: 800;
+    }
+
+    .password-box {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--surface);
+    }
+
+    .password-input {
+      position: relative;
+    }
+
+    .password-input input {
+      padding-right: 55px;
+    }
+
+    .password-eye {
+      position: absolute;
+      top: 50%;
+      right: 8px;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .password-meter {
+      height: 9px;
+      margin-top: 15px;
+      overflow: hidden;
+      border-radius: 99px;
+      background: var(--line);
+    }
+
+    .password-meter i {
+      display: block;
+      width: 0;
+      height: 100%;
+      transition: .3s;
+    }
+
+    .password-info {
+      display: grid;
+      grid-template-columns: repeat(2,1fr);
+      gap: 8px;
+      margin-top: 15px;
+    }
+
+    .password-check {
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .password-check.ok {
+      border-color: color-mix(in srgb,var(--success) 50%,var(--line));
+      color: var(--success);
+    }
+
+    .quiz {
+      display: grid;
+      gap: 15px;
+    }
+
+    .quiz-card {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--surface);
+    }
+
+    .quiz-question {
+      margin-bottom: 14px;
+      font-weight: 800;
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: 8px;
+    }
+
+    .quiz-option {
+      padding: 12px 15px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--surface-2);
+      color: var(--text);
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .quiz-option:hover {
+      border-color: var(--accent);
+    }
+
+    .quiz-option.correct {
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .quiz-option.wrong {
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    .quiz-score {
+      padding: 25px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--surface);
+      text-align: center;
+    }
+
+    .quiz-score strong {
+      display: block;
+      font-size: 50px;
+      color: var(--accent);
+    }
+
+    .faq {
+      display: grid;
+      gap: 9px;
+    }
+
+    details {
+      padding: 17px 18px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface);
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    details p {
+      margin: 12px 0 0;
+      color: var(--muted);
+    }
+
+    footer {
+      padding: 55px 0 30px;
+      border-top: 1px solid var(--line);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 40px;
+    }
+
+    .footer-brand {
+      font-size: 21px;
+      font-weight: 800;
+    }
+
+    .footer-text {
+      max-width: 450px;
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .footer-col strong {
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .footer-col a {
+      display: block;
+      width: fit-content;
+      margin: 5px 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .copyright {
+      margin-top: 35px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .shake {
+      animation: shake .35s;
+    }
+
+    @keyframes shake {
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    @media(max-width:900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cards,
+      .banks-grid {
+        grid-template-columns: repeat(2,1fr);
+      }
+
+      .emergency-grid {
+        grid-template-columns: repeat(2,1fr);
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .tabs {
+        grid-template-columns: repeat(3,1fr);
+      }
+    }
+
+    @media(max-width:700px) {
+      .container {
+        width: min(100% - 24px,600px);
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 74px;
+        left: 12px;
+        right: 12px;
+        padding: 10px;
+        flex-direction: column;
+        align-items: stretch;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--surface);
+        box-shadow: var(--shadow);
+      }
+
+      .nav-links.show {
+        display: flex;
+      }
+
+      .menu-btn {
+        display: grid;
+      }
+
+      .hero {
+        padding-top: 50px;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .checker-bottom {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .check-btn {
+        width: 100%;
+      }
+
+      .cards,
+      .banks-grid,
+      .rules,
+      .emergency-grid,
+      .footer-grid,
+      .password-info {
+        grid-template-columns: 1fr;
+      }
+
+      .tabs {
+        grid-template-columns: repeat(2,1fr);
+      }
+    }
+
+    @media(max-width:450px) {
+      .container {
+        width: min(100% - 20px,500px);
+      }
+
+      h1 {
+        letter-spacing: -1.3px;
+      }
+
+      .hero-text {
+        font-size: 16px;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+      }
+
+      .primary-btn,
+      .secondary-btn {
+        width: 100%;
+        text-align: center;
+      }
+
+      .checker {
+        padding: 13px;
+      }
+
+      .tab {
+        padding: 10px 5px;
+        font-size: 12px;
+      }
+
+      .result-top {
+        align-items: flex-start;
+      }
+
+      .emergency {
+        padding: 20px;
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      * {
+        scroll-behavior: auto !important;
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+    /* ===== KIBER DIZAYN ===== */
+    :root{--bg:#030a08;--surface:#08140f;--surface-2:#0c1d16;--surface-3:#020705;--text:#d8ffe9;--muted:#7fa894;--line:#17412f;--accent:#2dff8f;--accent-dark:#7dffba;--accent-text:#012012;--danger:#ff4d5e;--warning:#ffc247;--success:#2dff8f;--shadow:0 0 0 1px rgba(45,255,143,.06),0 24px 60px rgba(0,0,0,.55);--mono:"JetBrains Mono",Consolas,monospace;--serif:var(--mono);--sans:"IBM Plex Sans",system-ui,sans-serif}
+    :root[data-theme="light"]{--bg:#eef6f1;--surface:#fff;--surface-2:#f2f8f5;--surface-3:#e6f0ea;--text:#062316;--muted:#47655a;--line:#bcd6c8;--accent:#00763f;--accent-dark:#005c31;--accent-text:#fff;--danger:#c4233a;--warning:#8f5d00;--success:#00763f}
+    body{background:var(--bg)}
+    body::before{opacity:1;mask-image:none;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(45,255,143,.025) 3px 4px)}
+    #net{position:fixed;inset:0;width:100%;height:100%;z-index:-2;opacity:.35;pointer-events:none}
+    h1{font:800 clamp(34px,5vw,58px)/1.12 var(--mono);letter-spacing:-1.5px;text-shadow:0 0 24px color-mix(in srgb,var(--accent) 35%,transparent)}
+    h1::after{content:"_";color:var(--accent);animation:blink 1s steps(1) infinite}
+    @keyframes blink{50%{opacity:0}}
+    .section-heading h2,.emergency h2{font:800 clamp(24px,3.5vw,34px)/1.25 var(--mono)}
+    .section-heading h2::before{content:"> ";color:var(--accent)}
+    .brand,.nav-links a,.tab,.primary-btn,.secondary-btn,.check-btn,.stat strong,.score strong,summary,.footer-brand,.input-label{font-family:var(--mono)}
+    textarea,input[type="text"],input[type="password"],input[type="email"],input[type="search"]{font-family:var(--mono);font-size:14px;caret-color:var(--accent);border-radius:3px}
+    .checker,.password-box,.helper,.card,.rule,.stat,.quiz-card,.quiz-score,.emergency,.emergency-card,details,.result,.finding,.recent-item,.loading,.tab,.theme-btn,.menu-btn,.quiz-option,.brand-icon,.card-icon,.example,.password-check,.badge,.rule-number{border-radius:3px}
+    .primary-btn,.secondary-btn,.check-btn,.danger-button{border-radius:0;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+    .checker,.password-box{position:relative;border-top:2px solid var(--accent)}
+    .card:hover,.rule:hover,.quiz-card:hover{border-color:var(--accent);box-shadow:0 0 22px color-mix(in srgb,var(--accent) 18%,transparent)}
+    .term{min-width:0;border:1px solid var(--line);border-radius:6px;background:#010604;box-shadow:0 0 50px rgba(45,255,143,.13)}
+    .term-bar{display:flex;gap:7px;align-items:center;padding:11px 14px;border-bottom:1px solid #17412f;color:#7fa894;font:12px var(--mono)}
+    .term-bar i{width:10px;height:10px;border-radius:50%;background:#17412f}
+    .term-bar i:first-child{background:#ff4d5e}
+    .term-bar span{margin-left:8px}
+    .term pre{margin:0;padding:18px;min-height:280px;white-space:pre-wrap;overflow-wrap:anywhere;color:#2dff8f;font:13px/1.9 var(--mono)}
+    @media(max-width:900px){.hero-grid{grid-template-columns:minmax(0,1fr)}}
+
+    /* ===== MUKAMMAL RESPONSIVE (PLANSHET VA TELEFON) ===== */
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    /* 1. Kichik noutbuk va gorizontal planshet (1024px gacha) */
+    @media (max-width: 1024px) {
+      .container {
+        width: min(100% - 40px, 960px);
+      }
+      .hero-grid {
+        grid-template-columns: 1fr 0.95fr;
+        gap: 32px;
+      }
+      .banks-grid,
+      .cards {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+      .term pre {
+        font-size: 12px;
+        min-height: 240px;
+      }
+    }
+
+    /* 2. Vertikal planshet (900px gacha) */
+    @media (max-width: 900px) {
+      .hero {
+        padding: 56px 0 40px;
+      }
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+      .term {
+        max-width: 100%;
+      }
+      .term pre {
+        min-height: 200px;
+        padding: 15px;
+      }
+      .stats {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin-top: 24px;
+      }
+      .tabs {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .banks-grid,
+      .cards {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .bank-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .bank-search {
+        min-width: 100%;
+      }
+      .bank-filters {
+        width: 100%;
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        padding-bottom: 4px;
+        -webkit-overflow-scrolling: touch;
+      }
+      .filter-btn {
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .emergency-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+      }
+    }
+
+    /* 3. Katta telefonlar (700px gacha) */
+    @media (max-width: 700px) {
+      .container {
+        width: min(100% - 28px, 640px);
+      }
+      .nav-inner {
+        min-height: 64px;
+      }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 64px;
+        left: 12px;
+        right: 12px;
+        padding: 12px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+        border: 1px solid var(--accent);
+        border-radius: 6px;
+        background: var(--surface);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      }
+      .nav-links.show {
+        display: flex;
+      }
+      .nav-links a {
+        padding: 12px 14px;
+        font-size: 15px;
+        background: var(--surface-2);
+        border: 1px solid var(--line);
+      }
+      .menu-btn {
+        display: grid;
+      }
+      .section {
+        padding: 50px 0;
+        scroll-margin-top: 70px;
+      }
+      .section-heading {
+        margin-bottom: 20px;
+      }
+      .hero {
+        padding: 40px 0 28px;
+      }
+      h1 {
+        font-size: clamp(30px, 8vw, 42px);
+        letter-spacing: -1px;
+        margin: 14px 0;
+      }
+      .hero-text {
+        font-size: 16px;
+        line-height: 1.55;
+      }
+      .hero-actions {
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 22px;
+      }
+      .hero-actions .primary-btn,
+      .hero-actions .secondary-btn {
+        width: 100%;
+        text-align: center;
+        padding: 14px 18px;
+      }
+      .stats {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      .stat {
+        padding: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .stat strong {
+        font-size: 22px;
+      }
+      .tabs {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+      }
+      .tabs .tab:last-child {
+        grid-column: 1 / -1;
+      }
+      .tab {
+        padding: 12px 8px;
+        font-size: 13px;
+      }
+      .checker {
+        padding: 16px;
+      }
+      textarea,
+      input[type="text"],
+      input[type="password"],
+      input[type="email"],
+      input[type="search"] {
+        font-size: 16px;
+        padding: 13px;
+      }
+      .checker-bottom {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+      }
+      .examples {
+        gap: 6px;
+      }
+      .example {
+        padding: 8px 11px;
+        font-size: 12px;
+      }
+      .check-btn {
+        width: 100%;
+        padding: 14px;
+        font-size: 15px;
+      }
+      .result-top {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 16px;
+      }
+      .score {
+        width: 100%;
+        text-align: left;
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+      }
+      .score strong {
+        font-size: 26px;
+      }
+      .score-bar {
+        margin: 0 16px;
+      }
+      .result-body {
+        padding: 16px;
+      }
+      .banks-grid,
+      .cards,
+      .rules,
+      .emergency-grid,
+      .password-info,
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .bank-card {
+        padding: 15px;
+      }
+      .bank-logo {
+        width: 46px;
+        height: 46px;
+        font-size: 14px;
+      }
+      .bank-meta {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .modal-backdrop {
+        padding: 10px;
+        align-items: flex-end;
+      }
+      .modal-box {
+        max-height: 88vh;
+        padding: 18px;
+        border-radius: 10px 10px 4px 4px;
+      }
+      .modal-header h3 {
+        font-size: 18px;
+      }
+      .modal-link {
+        padding: 12px;
+        font-size: 12.5px;
+        flex-wrap: wrap;
+      }
+      .modal-link-val {
+        max-width: 100%;
+        white-space: normal;
+        word-break: break-all;
+      }
+      .emergency {
+        padding: 18px;
+      }
+      .emergency-title {
+        flex-direction: column;
+        gap: 10px;
+      }
+      .emergency h2 {
+        font-size: 22px;
+      }
+      .danger-button {
+        width: 100%;
+        text-align: center;
+      }
+      .password-box {
+        padding: 16px;
+      }
+      .quiz-card {
+        padding: 16px;
+      }
+      .quiz-option {
+        padding: 13px 14px;
+        font-size: 14px;
+      }
+      .recent-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+      .recent-info {
+        width: 100%;
+      }
+      footer {
+        padding: 40px 0 24px;
+      }
+    }
+
+    /* 4. Juda kichik telefonlar (420px gacha) */
+    @media (max-width: 420px) {
+      .container {
+        width: calc(100% - 20px);
+      }
+      .brand {
+        font-size: 18px;
+      }
+      .brand-icon {
+        width: 34px;
+        height: 34px;
+      }
+      .theme-btn,
+      .menu-btn {
+        width: 36px;
+        height: 36px;
+      }
+      .badge {
+        font-size: 12px;
+        padding: 6px 10px;
+      }
+      h1 {
+        font-size: 27px;
+        line-height: 1.18;
+      }
+      .term-bar {
+        padding: 9px 11px;
+        font-size: 11px;
+      }
+      .term pre {
+        padding: 12px;
+        font-size: 11.5px;
+        min-height: 180px;
+      }
+      .bank-card-top {
+        gap: 10px;
+      }
+      .bank-name {
+        font-size: 14px;
+      }
+      .rule {
+        padding: 15px;
+        gap: 12px;
+      }
+      details {
+        padding: 14px;
+      }
+      summary {
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <canvas id="net" aria-hidden="true"></canvas>
+
+  <nav class="navbar">
+    <div class="container nav-inner">
+
+      <a href="#" class="brand">
+        <span class="brand-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2.5 4.5 5.5v6c0 4.6 3.1 8.3 7.5 10 4.4-1.7 7.5-5.4 7.5-10v-6L12 2.5Z"/>
+            <path d="m8.7 12.2 2.4 2.4 4.4-4.8" stroke-linecap="round"/>
+          </svg>
+        </span>
+        Qalqon
+      </a>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#tekshirish">Tekshirish</a>
+        <a href="#banklar">Banklar</a>
+        <a href="#parol">Parol</a>
+        <a href="#test">Cyber Test</a>
+        <a href="#bilim">Bilimlar</a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="theme-btn" id="themeBtn" type="button">☀</button>
+        <button class="menu-btn" id="menuBtn" type="button">☰</button>
+      </div>
+
+    </div>
+  </nav>
+
+  <main>
+
+    <section class="hero">
+      <div class="container">
+
+        <div class="hero-grid">
+
+          <div>
+            <div class="badge">
+              <span></span>
+              Raqamli xavfsizlik yordamchisi
+            </div>
+
+            <h1>Internetdagi xavfni oldindan aniqlang.</h1>
+
+            <p class="hero-text">
+              Qalqon shubhali xabar, havola, bank domeni, email va parolni tahlil qilishga yordam beradi.
+            </p>
+
+            <div class="hero-actions">
+              <a class="primary-btn" href="#tekshirish">
+                Tekshirishni boshlash
+              </a>
+
+              <a class="secondary-btn" href="#banklar">
+                Banklar katalogi
+              </a>
+            </div>
+          </div>
+
+          <div class="term" aria-hidden="true">
+            <div class="term-bar"><i></i><i></i><i></i><span>qalqon@himoya: ~</span></div>
+            <pre id="term"></pre>
+          </div>
+
+        </div>
+
+        <div class="stats">
+
+          <div class="stat">
+            <strong>30+</strong>
+            <span>O‘zbekiston banklari bazasi</span>
+          </div>
+
+          <div class="stat">
+            <strong>0–100</strong>
+            <span>Risk bahosi</span>
+          </div>
+
+          <div class="stat">
+            <strong>Local</strong>
+            <span>Brauzer ichidagi tahlil</span>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- CHECKER -->
+
+    <section class="section" id="tekshirish">
+
+      <div class="container">
+
+        <div class="section-heading">
+          <h2>Shubhali narsani tekshiring</h2>
+          <p>
+            Xabar, havola, bank havolasi, email yoki firibgarlik holatini tanlang.
+          </p>
+        </div>
+
+        <div class="checker">
+
+          <div class="tabs">
+
+            <button class="tab active" data-mode="msg">Xabar</button>
+            <button class="tab" data-mode="link">Havola</button>
+            <button class="tab" data-mode="bank">Bank havola</button>
+            <button class="tab" data-mode="email">Email</button>
+            <button class="tab" data-mode="helper">Firibgar</button>
+
+          </div>
+
+          <label class="input-label" id="inputLabel">
+            Shubhali xabar matni
+          </label>
+
+          <textarea
+            id="input"
+            spellcheck="false"
+            placeholder="Masalan: Hurmatli mijoz, kartangiz bloklandi..."
+          ></textarea>
+
+          <div class="checker-bottom">
+
+            <div class="examples" id="examples"></div>
+
+            <button class="check-btn" id="checkBtn">
+              Tekshirish
+            </button>
+
+          </div>
+
+          <div id="result"></div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- BANKLAR -->
+
+    <section class="section" id="banklar">
+
+      <div class="container">
+
+        <div class="section-heading">
+          <h2>O‘zbekiston banklari</h2>
+          <p>
+            Istalgan bankni tanlab uning haqiqiy rasmiy sayti, Telegram, Instagram va call-center raqamlarini ko‘ring.
+          </p>
+        </div>
+
+        <div class="bank-toolbar">
+          <div class="bank-search">
+            <input type="search" id="bankSearch" placeholder="Bank nomini yoki domenini qidiring (masalan: Kapitalbank, sqb.uz)...">
+          </div>
+          <div class="bank-filters" id="bankFilters">
+            <button class="filter-btn active" data-cat="all" type="button">Barchasi</button>
+            <button class="filter-btn" data-cat="davlat" type="button">Davlat</button>
+            <button class="filter-btn" data-cat="xususiy" type="button">Xususiy / Raqamli</button>
+            <button class="filter-btn" data-cat="xorijiy" type="button">Xorijiy</button>
+          </div>
+        </div>
+
+        <div class="banks-grid" id="banksGrid"></div>
+
+      </div>
+
+    </section>
+
+
+    <!-- PASSWORD -->
+
+    <section class="section" id="parol">
+
+      <div class="container">
+
+        <div class="section-heading">
+          <h2>Parol kuchini tekshirish</h2>
+          <p>
+            Parol faqat shu brauzerda tekshiriladi.
+            Serverga yuborilmaydi.
+          </p>
+        </div>
+
+        <div class="password-box">
+
+          <label class="input-label">
+            Parolingizni kiriting
+          </label>
+
+          <div class="password-input">
+
+            <input
+              type="password"
+              id="passwordInput"
+              placeholder="Masalan: Murod!2026#Uz"
+              autocomplete="off"
+            >
+
+            <button
+              class="password-eye"
+              id="passwordEye"
+              type="button">
+              👁
+            </button>
+
+          </div>
+
+          <div class="password-meter">
+            <i id="passwordMeter"></i>
+          </div>
+
+          <div id="passwordResult"></div>
+
+          <div class="password-info">
+
+            <div class="password-check" id="lengthCheck">
+              ○ Kamida 12 ta belgi
+            </div>
+
+            <div class="password-check" id="upperCheck">
+              ○ Katta harf
+            </div>
+
+            <div class="password-check" id="lowerCheck">
+              ○ Kichik harf
+            </div>
+
+            <div class="password-check" id="numberCheck">
+              ○ Raqam
+            </div>
+
+            <div class="password-check" id="specialCheck">
+              ○ Maxsus belgi
+            </div>
+
+            <div class="password-check" id="commonCheck">
+              ○ Oddiy parol emas
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- EMERGENCY -->
+
+    <section class="section" id="yordam">
+
+      <div class="container">
+
+        <div class="emergency">
+
+          <div class="emergency-title">
+
+            <div class="danger-icon">🚨</div>
+
+            <div>
+              <h2>FIRIBGARLIKKA DUCH KELDIM</h2>
+
+              <p>
+                Vahima qilmang. Avvalo xavfni to‘xtating.
+              </p>
+            </div>
+
+          </div>
+
+          <div class="emergency-grid" id="emergencySteps">
+
+            <div class="emergency-card">
+              <strong>1. 💳 Kartani bloklang</strong>
+              <span>
+                Bank ilovasi yoki bankning rasmiy aloqa kanalidan foydalaning.
+              </span>
+            </div>
+
+            <div class="emergency-card">
+              <strong>2. 🔑 Parollarni almashtiring</strong>
+              <span>
+                Ayniqsa buzilgan yoki shubhali akkaunt parolini darhol yangilang.
+              </span>
+            </div>
+
+            <div class="emergency-card">
+              <strong>3. 🔐 2FA yoqing</strong>
+              <span>
+                Muhim akkauntlarda ikki bosqichli himoyani yoqing.
+              </span>
+            </div>
+
+            <div class="emergency-card">
+              <strong>4. 📸 Dalillarni saqlang</strong>
+              <span>
+                Screenshot, raqam, username va havolalarni saqlang.
+              </span>
+            </div>
+
+            <div class="emergency-card">
+              <strong>5. 📞 Rasmiy kanal</strong>
+              <span>
+                Bank yoki tashkilotning rasmiy raqamiga o‘zingiz murojaat qiling.
+              </span>
+            </div>
+
+            <div class="emergency-card">
+              <strong>6. 🚨 Murojaat qiling</strong>
+              <span>
+                Zarur bo‘lsa tegishli organlarga va xizmatlarga xabar bering.
+              </span>
+            </div>
+
+          </div>
+
+          <button
+            class="danger-button"
+            onclick="document.getElementById('emergencySteps').scrollIntoView({behavior:'smooth'})">
+            🚨 Men firibgarlikka duch keldim
+          </button>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- KNOWLEDGE -->
+
+    <section class="section" id="bilim">
+
+      <div class="container">
+
+        <div class="section-heading">
+          <h2>Bilimlar</h2>
+          <p>
+            Kiberxavfsizlik bo‘yicha asosiy tushunchalarni o‘rganing.
+          </p>
+        </div>
+
+        <div class="cards">
+
+          <div class="card">
+            <div class="card-icon">🎣</div>
+            <h3>Phishing</h3>
+            <p>
+              Soxta sayt yoki xabar orqali login, parol yoki karta
+              ma'lumotlarini olishga urinish.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">📱</div>
+            <h3>Smishing</h3>
+            <p>
+              SMS yoki messenjer orqali yuboriladigan phishing hujumlari.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">📞</div>
+            <h3>Vishing</h3>
+            <p>
+              Telefon orqali o‘zini bank yoki tashkilot xodimi sifatida
+              tanishtirish.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">🎁</div>
+            <h3>Fake giveaway</h3>
+            <p>
+              Soxta sovrin yoki bonus orqali foydalanuvchini aldash.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">💼</div>
+            <h3>Job Scam</h3>
+            <p>
+              Soxta ish taklifi orqali pul yoki shaxsiy ma'lumotlarni olish.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">📈</div>
+            <h3>Investment Scam</h3>
+            <p>
+              Tez va katta foyda va'dasi bilan pul tikishga undash.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">🔐</div>
+            <h3>Account Takeover</h3>
+            <p>
+              Akkauntni egallab olish uchun login, kod yoki parolni qo‘lga
+              kiritishga urinish.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">🧠</div>
+            <h3>Social Engineering</h3>
+            <p>
+              Texnik zaiflikdan ko‘ra insonning ishonchi va hissiyotidan
+              foydalanish.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- RULES -->
+
+    <section class="section">
+
+      <div class="container">
+
+        <div class="section-heading">
+          <h2>6 ta asosiy qoida</h2>
+        </div>
+
+        <div class="rules">
+
+          <div class="rule">
+            <div class="rule-number">1</div>
+            <div>
+              <strong>SMS-kodni bermang</strong>
+              <span>
+                Tasdiqlash kodini hech kimga aytmang.
+              </span>
+            </div>
+          </div>
+
+          <div class="rule">
+            <div class="rule-number">2</div>
+            <div>
+              <strong>Shoshilmang</strong>
+              <span>
+                “Hozir qilmasangiz bloklanadi” kabi bosimga ishonmang.
+              </span>
+            </div>
+          </div>
+
+          <div class="rule">
+            <div class="rule-number">3</div>
+            <div>
+              <strong>Havolani tekshiring</strong>
+              <span>
+                Domen nomini tekshirmasdan login yoki karta ma'lumotlarini kiritmang.
+              </span>
+            </div>
+          </div>
+
+          <div class="rule">
+            <div class="rule-number">4</div>
+            <div>
+              <strong>Parolni takrorlamang</strong>
+              <span>
+                Har bir muhim xizmat uchun alohida parol ishlating.
+              </span>
+            </div>
+          </div>
+
+          <div class="rule">
+            <div class="rule-number">5</div>
+            <div>
+              <strong>2FA yoqing</strong>
+              <span>
+                Muhim akkauntlarni ikki bosqichli himoya bilan himoyalang.
+              </span>
+            </div>
+          </div>
+
+          <div class="rule">
+            <div class="rule-number">6</div>
+            <div>
+              <strong>Rasmiy kanalni toping</strong>
+              <span>
+                Shubhali odam bergan raqam emas, tashkilotning o‘z rasmiy kanalidan foydalanish.
+              </span>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- QUIZ -->
+
+    <section class="section" id="test">
+
+      <div class="container">
+
+        <div class="section-heading">
+          <h2>Cyber Safety Test</h2>
+          <p>
+            Kiberxavfsizlik bo‘yicha bilimingizni sinab ko‘ring.
+          </p>
+        </div>
+
+        <div class="quiz" id="quiz"></div>
+
+        <div class="quiz-score" id="quizScore" style="display:none;">
+          <span>Sizning Cyber Safety Score</span>
+          <strong id="finalScore">0/10</strong>
+          <p id="scoreText"></p>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- RECENT -->
+
+    <section class="section">
+
+      <div class="container">
+
+        <div class="section-heading">
+          <h2>So‘nggi tekshiruvlar</h2>
+          <p>
+            Ushbu qurilmadagi oxirgi tekshiruvlar.
+          </p>
+        </div>
+
+        <div class="recent" id="recent"></div>
+
+      </div>
+
+    </section>
+
+
+    <!-- FAQ -->
+
+    <section class="section" id="faq">
+
+      <div class="container">
+
+        <div class="section-heading">
+          <h2>Ko‘p beriladigan savollar</h2>
+        </div>
+
+        <div class="faq">
+
+          <details>
+            <summary>Qalqon 100% aniq natija beradimi?</summary>
+            <p>
+              Yo‘q. Qalqon indikatorlar asosida taxminiy risk bahosini beradi.
+              Natijani yakuniy hukm sifatida qabul qilmaslik kerak.
+            </p>
+          </details>
+
+          <details>
+            <summary>Parolim serverga yuboriladimi?</summary>
+            <p>
+              Yo‘q. Parol kuchini tekshirish funksiyasi brauzer JavaScript'i
+              orqali lokal ravishda ishlaydi.
+            </p>
+          </details>
+
+          <details>
+            <summary>HTTPS borligi sayt xavfsizligini anglatadimi?</summary>
+            <p>
+              Yo‘q. HTTPS ulanishni shifrlashi mumkin, ammo saytning o‘zi
+              firibgar emasligini kafolatlamaydi.
+            </p>
+          </details>
+
+          <details>
+            <summary>Yashil natija 100% xavfsiz deganimi?</summary>
+            <p>
+              Yo‘q. Bu faqat tekshirilgan indikatorlarda kuchli xavf belgisi
+              topilmaganini bildiradi.
+            </p>
+          </details>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- BANK MODAL -->
+  <div class="modal-backdrop" id="bankModal" role="dialog" aria-modal="true" aria-labelledby="modalBankName">
+    <div class="modal-box">
+      <button class="modal-close" id="modalClose" type="button" aria-label="Yopish">×</button>
+      <div class="modal-header">
+        <div class="bank-logo" id="modalBankLogo"></div>
+        <div>
+          <h3 id="modalBankName"></h3>
+          <p id="modalBankCat"></p>
+        </div>
+      </div>
+
+      <div class="modal-section-title">Rasmiy sayt va ijtimoiy tarmoqlar</div>
+      <div class="modal-links" id="modalBankLinks"></div>
+
+      <div class="modal-section-title">Rasmiy telefon raqamlari (Call-center)</div>
+      <div class="modal-links" id="modalBankPhones"></div>
+    </div>
+  </div>
+
+
+  <footer>
+
+    <div class="container">
+
+      <div class="footer-grid">
+
+        <div>
+          <div class="footer-brand">🛡️ Qalqon</div>
+
+          <p class="footer-text">
+            Raqamli firibgarlik belgilarini aniqlash va foydalanuvchilarga
+            xavfsizroq qaror qabul qilishda yordam beruvchi loyiha.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <strong>Platforma</strong>
+          <a href="#tekshirish">Tekshirish</a>
+          <a href="#banklar">Banklar</a>
+          <a href="#parol">Parol</a>
+          <a href="#test">Cyber Test</a>
+        </div>
+
+        <div class="footer-col">
+          <strong>Ma'lumot</strong>
+          <a href="#bilim">Bilimlar</a>
+          <a href="#yordam">Favqulodda yordam</a>
+          <a href="#faq">FAQ</a>
+        </div>
+
+      </div>
+
+      <div class="copyright">
+        © 2026 Qalqon. Barcha huquqlar himoyalangan.
+        <br>
+        Qo‘ldoshev Murod tomonidan yaratilgan.
+      </div>
+
+    </div>
+
+  </footer>
+
+
+  <script>
+    (() => {
+
+      /* ===== O'ZBEKISTON BANKLARI BAZASI ===== */
+      const BANKS = [
+        {
+          id: "nbu", name: "O‘zmilliybank (NBU)", abbr: "NBU", cat: "davlat", color: "#003d7a",
+          domain: "nbu.uz", website: "https://nbu.uz",
+          telegram: "https://t.me/nbu_official", instagram: "https://instagram.com/nbu.official",
+          facebook: "https://facebook.com/nbuofficial",
+          phones: ["1344", "+998 78 148 00 10"]
+        },
+        {
+          id: "sqb", name: "O‘zsanoatqurilishbank (SQB)", abbr: "SQB", cat: "davlat", color: "#1d4ed8",
+          domain: "sqb.uz", website: "https://sqb.uz",
+          telegram: "https://t.me/sqbuz", instagram: "https://instagram.com/sqbuz",
+          facebook: "https://facebook.com/sqbuz",
+          phones: ["1180", "+998 71 200 43 43"]
+        },
+        {
+          id: "asakabank", name: "Asakabank", abbr: "ASB", cat: "davlat", color: "#b91c1c",
+          domain: "asakabank.uz", website: "https://asakabank.uz",
+          telegram: "https://t.me/Asakabankofficial", instagram: "https://instagram.com/asakabankofficial",
+          facebook: "https://facebook.com/asakabankofficial",
+          phones: ["1152", "+998 78 147 65 65"]
+        },
+        {
+          id: "agrobank", name: "Agrobank", abbr: "AGR", cat: "davlat", color: "#15803d",
+          domain: "agrobank.uz", website: "https://agrobank.uz",
+          telegram: "https://t.me/AgrobankChannel", instagram: "https://instagram.com/agrobank_uz",
+          facebook: "https://facebook.com/agrobankuzbekistan",
+          phones: ["1216", "+998 71 203 88 88"]
+        },
+        {
+          id: "xb", name: "Xalq banki", abbr: "XB", cat: "davlat", color: "#047857",
+          domain: "xb.uz", website: "https://xb.uz",
+          telegram: "https://t.me/xalqbankinfo", instagram: "https://instagram.com/xalqbankinfo",
+          facebook: "https://facebook.com/xalqbankinfo",
+          phones: ["1106", "+998 71 210 20 02"]
+        },
+        {
+          id: "mkbank", name: "Mikrokreditbank (MKB)", abbr: "MKB", cat: "davlat", color: "#0f766e",
+          domain: "mkbank.uz", website: "https://mkbank.uz",
+          telegram: "https://t.me/mikrokreditbank", instagram: "https://instagram.com/mikrokreditbank",
+          facebook: "https://facebook.com/mkbank.uz",
+          phones: ["1285", "+998 71 202 99 99"]
+        },
+        {
+          id: "aloqabank", name: "Aloqabank", abbr: "ALQ", cat: "davlat", color: "#0369a1",
+          domain: "aloqabank.uz", website: "https://aloqabank.uz",
+          telegram: "https://t.me/AloqaBank", instagram: "https://instagram.com/aloqabank.uz",
+          facebook: "https://facebook.com/aloqabank",
+          phones: ["+998 71 230 77 77"]
+        },
+        {
+          id: "qqb", name: "Biznesni rivojlantirish banki (BRB)", abbr: "BRB", cat: "davlat", color: "#4338ca",
+          domain: "brb.uz", website: "https://brb.uz",
+          telegram: "https://t.me/brb_uz", instagram: "https://instagram.com/brb_uz",
+          facebook: "https://facebook.com/brb.uz",
+          phones: ["1254", "+998 78 150 00 55"]
+        },
+        {
+          id: "turonbank", name: "Turonbank", abbr: "TRN", cat: "davlat", color: "#1e40af",
+          domain: "turonbank.uz", website: "https://turonbank.uz",
+          telegram: "https://t.me/turonbankuz", instagram: "https://instagram.com/turonbank",
+          facebook: "https://facebook.com/turonbank",
+          phones: ["1220", "+998 95 144 60 00"]
+        },
+        {
+          id: "ipotekabank", name: "Ipoteka-bank (OTP Group)", abbr: "IPT", cat: "xorijiy", color: "#16a34a",
+          domain: "ipotekabank.uz", website: "https://ipotekabank.uz",
+          telegram: "https://t.me/ipotekabankofficial", instagram: "https://instagram.com/ipotekabank.uz",
+          facebook: "https://facebook.com/ipotekabank",
+          phones: ["1233", "+998 78 150 11 22"]
+        },
+        {
+          id: "kapitalbank", name: "Kapitalbank", abbr: "KPB", cat: "xususiy", color: "#0284c7",
+          domain: "kapitalbank.uz", website: "https://kapitalbank.uz",
+          telegram: "https://t.me/kapital24", instagram: "https://instagram.com/kapitalbank.uz",
+          facebook: "https://facebook.com/kapitalbank.uz",
+          phones: ["1340", "+998 71 200 15 15"]
+        },
+        {
+          id: "uzumbank", name: "Uzum Bank", abbr: "UZM", cat: "xususiy", color: "#7c3aed",
+          domain: "uzumbank.uz", website: "https://uzumbank.uz",
+          telegram: "https://t.me/uzumbank_uz", instagram: "https://instagram.com/uzumbank.uz",
+          facebook: "",
+          phones: ["+998 78 777 07 99"]
+        },
+        {
+          id: "tbcbank", name: "TBC Bank Uzbekistan", abbr: "TBC", cat: "xorijiy", color: "#06b6d4",
+          domain: "tbcbank.uz", website: "https://tbcbank.uz",
+          telegram: "https://t.me/tbcbankuz", instagram: "https://instagram.com/tbcbankuz",
+          facebook: "https://facebook.com/tbcbankuz",
+          phones: ["1150", "+998 78 777 27 27"]
+        },
+        {
+          id: "hamkorbank", name: "Hamkorbank", abbr: "HMK", cat: "xususiy", color: "#15803d",
+          domain: "hamkorbank.uz", website: "https://hamkorbank.uz",
+          telegram: "https://t.me/Hamkorbankuz", instagram: "https://instagram.com/hamkorbank_jscb",
+          facebook: "https://facebook.com/HamkorBank.uz",
+          phones: ["1256", "+998 78 298 04 33"]
+        },
+        {
+          id: "ipakyuli", name: "Ipak Yo‘li Banki", abbr: "IYB", cat: "xususiy", color: "#0d9488",
+          domain: "ipakyulibank.uz", website: "https://ipakyulibank.uz",
+          telegram: "https://t.me/ipakyulibankuz", instagram: "https://instagram.com/ipakyulibank",
+          facebook: "https://facebook.com/ipakyulibank",
+          phones: ["1296", "+998 78 140 69 00"]
+        },
+        {
+          id: "infinbank", name: "InFinBank", abbr: "INF", cat: "xususiy", color: "#2563eb",
+          domain: "infinbank.com", website: "https://infinbank.com",
+          telegram: "https://t.me/infinbank", instagram: "https://instagram.com/infinbank",
+          facebook: "https://facebook.com/InFinBank",
+          phones: ["1214", "+998 71 202 50 60"]
+        },
+        {
+          id: "ofb", name: "Orient Finans Bank (OFB)", abbr: "OFB", cat: "xususiy", color: "#ea580c",
+          domain: "ofb.uz", website: "https://ofb.uz",
+          telegram: "https://t.me/orientfinansbank", instagram: "https://instagram.com/orientfinansbank",
+          facebook: "https://facebook.com/orientfinansbank",
+          phones: ["+998 71 200 88 99"]
+        },
+        {
+          id: "trustbank", name: "Trastbank", abbr: "TRB", cat: "xususiy", color: "#0c4a6e",
+          domain: "trustbank.uz", website: "https://trustbank.uz",
+          telegram: "https://t.me/trustbankuz", instagram: "https://instagram.com/trustbankuz",
+          facebook: "https://facebook.com/trustbank.uz",
+          phones: ["1287", "+998 71 207 36 44"]
+        },
+        {
+          id: "anorbank", name: "Anorbank", abbr: "ANR", cat: "xususiy", color: "#be123c",
+          domain: "anorbank.uz", website: "https://anorbank.uz",
+          telegram: "https://t.me/anorbank", instagram: "https://instagram.com/anorbank",
+          facebook: "https://facebook.com/anorbank",
+          phones: ["1290", "+998 55 503 00 00"]
+        },
+        {
+          id: "tengebank", name: "Tenge Bank", abbr: "TNG", cat: "xorijiy", color: "#059669",
+          domain: "tengebank.uz", website: "https://tengebank.uz",
+          telegram: "https://t.me/tengebankuz", instagram: "https://instagram.com/tengebankuz",
+          facebook: "https://facebook.com/tengebank.uz",
+          phones: ["1245", "+998 71 203 88 99"]
+        },
+        {
+          id: "kdb", name: "KDB Bank Uzbekistan", abbr: "KDB", cat: "xorijiy", color: "#1e3a8a",
+          domain: "kdb.uz", website: "https://kdb.uz",
+          telegram: "", instagram: "", facebook: "",
+          phones: ["+998 78 120 80 00"]
+        },
+        {
+          id: "ziraat", name: "Ziraat Bank Uzbekistan", abbr: "ZRT", cat: "xorijiy", color: "#dc2626",
+          domain: "ziraatbank.uz", website: "https://ziraatbank.uz",
+          telegram: "https://t.me/ziraatbankuz", instagram: "https://instagram.com/ziraatbankuz",
+          facebook: "https://facebook.com/ziraatbankuz",
+          phones: ["+998 78 147 67 67"]
+        },
+        {
+          id: "asiaalliance", name: "Asia Alliance Bank (AAB)", abbr: "AAB", cat: "xususiy", color: "#b45309",
+          domain: "aab.uz", website: "https://aab.uz",
+          telegram: "https://t.me/asiaalliancebank", instagram: "https://instagram.com/asiaalliancebank",
+          facebook: "https://facebook.com/asiaalliancebank",
+          phones: ["1270", "+998 71 231 60 00"]
+        },
+        {
+          id: "davrbank", name: "Davr Bank", abbr: "DVR", cat: "xususiy", color: "#166534",
+          domain: "davrbank.uz", website: "https://davrbank.uz",
+          telegram: "https://t.me/davrbankuz", instagram: "https://instagram.com/davrbank_uz",
+          facebook: "https://facebook.com/davrbank",
+          phones: ["1284", "+998 71 207 40 40"]
+        },
+        {
+          id: "universalbank", name: "Universalbank", abbr: "UNV", cat: "xususiy", color: "#991b1b",
+          domain: "universalbank.uz", website: "https://universalbank.uz",
+          telegram: "https://t.me/universalbankuz", instagram: "https://instagram.com/universalbank_uz",
+          facebook: "",
+          phones: ["+998 71 200 11 10"]
+        },
+        {
+          id: "garantbank", name: "Garant bank", abbr: "GRT", cat: "xususiy", color: "#0369a1",
+          domain: "garantbank.uz", website: "https://garantbank.uz",
+          telegram: "https://t.me/garantbankuz", instagram: "https://instagram.com/garantbank.uz",
+          facebook: "",
+          phones: ["1326", "+998 71 203 13 13"]
+        },
+        {
+          id: "hayotbank", name: "Hayot Bank", abbr: "HYT", cat: "xususiy", color: "#0f766e",
+          domain: "hayotbank.uz", website: "https://hayotbank.uz",
+          telegram: "https://t.me/hayotbankuz", instagram: "https://instagram.com/hayotbank.uz",
+          facebook: "",
+          phones: ["1320"]
+        },
+        {
+          id: "octobank", name: "Octobank", abbr: "OCT", cat: "xususiy", color: "#334155",
+          domain: "octobank.uz", website: "https://octobank.uz",
+          telegram: "https://t.me/octobank_uz", instagram: "https://instagram.com/octobank.uz",
+          facebook: "",
+          phones: ["+998 71 202 33 33"]
+        },
+        {
+          id: "poytaxtbank", name: "Poytaxt Bank", abbr: "PTX", cat: "davlat", color: "#1d4ed8",
+          domain: "poytaxtbank.uz", website: "https://poytaxtbank.uz",
+          telegram: "https://t.me/poytaxtbank", instagram: "https://instagram.com/poytaxtbank.uz",
+          facebook: "",
+          phones: ["+998 71 214 20 00"]
+        },
+        {
+          id: "madadinvest", name: "Madad Invest Bank", abbr: "MIB", cat: "xususiy", color: "#6d28d9",
+          domain: "madadinvestbank.uz", website: "https://madadinvestbank.uz",
+          telegram: "https://t.me/madadinvestbank", instagram: "",
+          facebook: "",
+          phones: ["+998 71 207 07 07"]
+        },
+        {
+          id: "saderat", name: "Saderat Bank Toshkent", abbr: "SDR", cat: "xorijiy", color: "#312e81",
+          domain: "saderatbank.uz", website: "https://saderatbank.uz",
+          telegram: "", instagram: "", facebook: "",
+          phones: ["+998 78 120 01 41"]
+        },
+        {
+          id: "uzum_smart", name: "Smartbank", abbr: "SMB", cat: "xususiy", color: "#0284c7",
+          domain: "smartbank.uz", website: "https://smartbank.uz",
+          telegram: "https://t.me/smartbankuz", instagram: "https://instagram.com/smartbank_uz",
+          facebook: "",
+          phones: ["+998 78 148 00 48"]
+        },
+        {
+          id: "apexbank", name: "Apex Bank", abbr: "APX", cat: "xususiy", color: "#475569",
+          domain: "apexbank.uz", website: "https://apexbank.uz",
+          telegram: "https://t.me/apexbankuz", instagram: "https://instagram.com/apexbank.uz",
+          facebook: "",
+          phones: ["1881", "+998 71 203 77 77"]
+        },
+        {
+          id: "avo", name: "AVO bank", abbr: "AVO", cat: "xususiy", color: "#65a30d",
+          domain: "avo.uz", website: "https://avo.uz",
+          telegram: "https://t.me/avouz", instagram: "https://instagram.com/avo.uz",
+          facebook: "",
+          phones: ["+998 78 888 78 87"]
+        },
+        {
+          id: "yangibank", name: "Yangi Bank", abbr: "YNG", cat: "xususiy", color: "#e11d48",
+          domain: "yangi.uz", website: "https://yangi.uz",
+          telegram: "https://t.me/yangibank", instagram: "https://instagram.com/yangi.bank",
+          facebook: "",
+          phones: ["+998 78 777 88 87"]
+        }
+      ];
+
+      const BANK_DOMAINS = BANKS.map(b => b.domain);
+
+      /* ===== BANKLARNI CHIZISH VA MODAL ===== */
+      const banksGrid = document.getElementById("banksGrid");
+      const bankSearch = document.getElementById("bankSearch");
+      const bankFilters = document.getElementById("bankFilters");
+      const bankModal = document.getElementById("bankModal");
+      const modalClose = document.getElementById("modalClose");
+      let activeBankCat = "all";
+
+      function catLabel(cat) {
+        if (cat === "davlat") return "Davlat banki";
+        if (cat === "xorijiy") return "Xorijiy kapital";
+        return "Xususiy / Raqamli";
+      }
+
+      function renderBanks() {
+        const q = bankSearch.value.trim().toLowerCase();
+        const filtered = BANKS.filter(b => {
+          const matchCat = activeBankCat === "all" || b.cat === activeBankCat;
+          const matchQuery =
+            !q ||
+            b.name.toLowerCase().includes(q) ||
+            b.domain.toLowerCase().includes(q) ||
+            b.abbr.toLowerCase().includes(q);
+          return matchCat && matchQuery;
+        });
+
+        banksGrid.innerHTML = "";
+
+        if (!filtered.length) {
+          banksGrid.innerHTML = '<div class="recent-empty" style="grid-column:1/-1;">Qidiruv bo‘yicha bank topilmadi.</div>';
+          return;
+        }
+
+        filtered.forEach(bank => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "bank-card";
+          btn.innerHTML = `
+            <div class="bank-card-top">
+              <div class="bank-logo" style="background:${bank.color}">${bank.abbr}</div>
+              <div class="bank-name-wrap">
+                <div class="bank-name" title="${bank.name}">${bank.name}</div>
+                <div class="bank-domain">${bank.domain}</div>
+              </div>
+            </div>
+            <div class="bank-meta">
+              <span class="bank-badge">${catLabel(bank.cat)}</span>
+              <span style="display:inline-flex;align-items:center;gap:5px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>${bank.phones[0] || "—"}</span>
+            </div>
+          `;
+          btn.addEventListener("click", () => openBankModal(bank));
+          banksGrid.appendChild(btn);
+        });
+      }
+
+      function openBankModal(bank) {
+        const logo = document.getElementById("modalBankLogo");
+        logo.style.background = bank.color;
+        logo.textContent = bank.abbr;
+        document.getElementById("modalBankName").textContent = bank.name;
+        document.getElementById("modalBankCat").textContent = catLabel(bank.cat) + " · " + bank.domain;
+
+        const linksBox = document.getElementById("modalBankLinks");
+        linksBox.innerHTML = "";
+
+        const ICONS = {
+          web: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`,
+          telegram: `<svg width="18" height="18" viewBox="0 0 24 24" fill="#26A5E4"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>`,
+          instagram: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E4405F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>`,
+          facebook: `<svg width="18" height="18" viewBox="0 0 24 24" fill="#1877F2"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>`,
+          phone: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>`
+        };
+
+        const linkItems = [
+          [ICONS.web, "Rasmiy sayt", bank.website, bank.domain],
+          [ICONS.telegram, "Telegram", bank.telegram, bank.telegram ? bank.telegram.replace("https://t.me/", "@") : ""],
+          [ICONS.instagram, "Instagram", bank.instagram, bank.instagram ? bank.instagram.replace("https://instagram.com/", "@") : ""],
+          [ICONS.facebook, "Facebook", bank.facebook, bank.facebook ? bank.facebook.replace("https://facebook.com/", "") : ""]
+        ].filter(x => x[2]);
+
+        linkItems.forEach(([icon, label, href, val]) => {
+          const a = document.createElement("a");
+          a.className = "modal-link";
+          a.href = href;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.innerHTML = `<span class="modal-link-left">${icon}<strong>${label}</strong></span><span class="modal-link-val">${val} ↗</span>`;
+          linksBox.appendChild(a);
+        });
+
+        const phonesBox = document.getElementById("modalBankPhones");
+        phonesBox.innerHTML = "";
+        bank.phones.forEach(p => {
+          const clean = p.replace(/\s+/g, "");
+          const a = document.createElement("a");
+          a.className = "modal-link";
+          a.href = "tel:" + clean;
+          a.innerHTML = `<span class="modal-link-left">${ICONS.phone}<strong>Telefon</strong></span><span class="modal-link-val">${p}</span>`;
+          phonesBox.appendChild(a);
+        });
+
+        bankModal.classList.add("open");
+      }
+
+      modalClose.addEventListener("click", () => bankModal.classList.remove("open"));
+      bankModal.addEventListener("click", e => {
+        if (e.target === bankModal) bankModal.classList.remove("open");
+      });
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape") bankModal.classList.remove("open");
+      });
+
+      bankSearch.addEventListener("input", renderBanks);
+      bankFilters.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeBankCat = btn.dataset.cat;
+          bankFilters.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderBanks();
+        });
+      });
+
+      /* ===== TEKSHIRUVCHI (CHECKER) ===== */
+      const input = document.getElementById("input");
+      const inputLabel = document.getElementById("inputLabel");
+      const result = document.getElementById("result");
+      const examples = document.getElementById("examples");
+      const checkBtn = document.getElementById("checkBtn");
+      const recent = document.getElementById("recent");
+      const themeBtn = document.getElementById("themeBtn");
+      const menuBtn = document.getElementById("menuBtn");
+      const navLinks = document.getElementById("navLinks");
+
+      let mode = "msg";
+
+      const MODES = {
+
+        msg: {
+          label: "Shubhali SMS / Telegram xabari",
+          placeholder:
+            "Masalan: Hurmatli mijoz, kartangiz bloklandi. SMS-kodni ayting...",
+          examples: [
+            [
+              "Bank scam",
+              "Hurmatli mijoz! Kartangiz bloklandi. SMS-kodni ayting, aks holda hisob yopiladi."
+            ],
+            [
+              "Yutuq",
+              "Tabriklaymiz! Siz 5 000 000 so'm yutdingiz. Mukofotni olish uchun http://bonus-example.xyz saytiga kiring."
+            ],
+            [
+              "Ish scam",
+              "Uyda ishlang va kuniga 5 000 000 so'm daromad oling. Boshlash uchun pul o'tkazing."
+            ]
+          ]
+        },
+
+        link: {
+          label: "Shubhali havola",
+          placeholder:
+            "Masalan: https://payme-login-example.xyz/verify",
+          examples: [
+            [
+              "Fake bank",
+              "https://payme-login-example.xyz/verify"
+            ],
+            [
+              "IP link",
+              "http://192.168.1.50/login"
+            ],
+            [
+              "Short URL",
+              "https://bit.ly/example"
+            ]
+          ]
+        },
+
+        bank: {
+          label: "Bank havolasini tekshiring (rasmiy yoki soxta)",
+          placeholder:
+            "Masalan: https://kapitalbank.uz yoki https://kapitalbank-bonus.xyz",
+          examples: [
+            ["Rasmiy Kapitalbank", "https://kapitalbank.uz"],
+            ["Soxta SQB", "https://sqb-bonus-verify.xyz/login"],
+            ["Rasmiy Uzum Bank", "https://uzumbank.uz"]
+          ]
+        },
+
+        email: {
+          label: "Email yoki email matni",
+          placeholder:
+            "Masalan: support-payme@gmail.com",
+          examples: [
+            [
+              "Fake",
+              "security-payme@fake-domain.xyz"
+            ],
+            [
+              "Shubhali",
+              "support-payme@gmail.com"
+            ],
+            [
+              "Oddiy",
+              "support@example.com"
+            ]
+          ]
+        },
+
+        helper: {
+          label: "Sizga nima bo‘ldi?",
+          placeholder:
+            "Masalan: Telegramda menga bank xodimiman deb yozishdi va SMS kodimni so‘rashdi...",
+          examples: [
+            [
+              "Bank xodimi",
+              "Telegramda menga bank xodimiman deb yozishdi va SMS kodimni so‘rashdi."
+            ],
+            [
+              "Yutuq",
+              "Menga 50 million so‘m yutganimni aytishdi va karta ma'lumotlarimni so‘rashdi."
+            ],
+            [
+              "Ish taklifi",
+              "Telegramda ish taklif qilishdi, lekin avval pul to‘lashim kerak ekan."
+            ]
+          ]
+        }
+
+      };
+
+
+      const OFFICIAL = [
+        "click.uz",
+        "payme.uz",
+        "uzum.uz",
+        "paynet.uz",
+        "olx.uz",
+        "gov.uz",
+        "telegram.org",
+        "t.me",
+        "uzcard.uz",
+        "humocard.uz",
+        "ucell.uz",
+        "beeline.uz",
+        "mobi.uz",
+        "uztelecom.uz",
+        "soliq.uz",
+        "google.com",
+        "youtube.com",
+        "instagram.com",
+        "facebook.com",
+        "tiktok.com",
+        ...BANK_DOMAINS
+      ];
+
+
+      const BRANDS = [
+        "click", "payme", "uzum", "paynet", "olx", "uzcard", "humo",
+        "telegram", "kapitalbank", "hamkorbank", "ipotekabank", "agrobank",
+        "asakabank", "aloqabank", "anorbank", "turonbank", "trustbank",
+        "infinbank", "tengebank", "davrbank", "ipakyuli", "uzumbank",
+        "tbcbank", "sqb", "nbu", "ofb", "octobank", "hayotbank",
+        "apexbank", "smartbank", "garantbank", "universalbank", "ucell",
+        "beeline", "uztelecom", "soliq", "instagram", "facebook", "google"
+      ];
+
+
+      const SHORT = [
+        "bit.ly", "tinyurl.com", "t.ly", "cutt.ly", "is.gd",
+        "goo.gl", "rb.gy", "ow.ly", "clck.ru", "shorturl.at"
+      ];
+
+
+      const RULES = [
+        [
+          /(sms|смс)\s*[-\s]?(kod|код)|tasdiqlash kod|kod(ni)?\s+(ayt|yubor|ber)|код из|parol|пароль|\bcvv\b|\bcvc\b|\bpin\b/i,
+          40,
+          "SMS-kod, parol, PIN yoki CVV so‘ralmoqda."
+        ],
+        [
+          /karta\s+(raqam|ma|rekvizit)|номер карты|данные карты|amal qilish muddati|срок действия/i,
+          35,
+          "Karta ma'lumotlari so‘ralmoqda."
+        ],
+        [
+          /yutuq|yutib|sovg['’ʻ`]?a|sovrin|bonus|lotereya|выигр|приз|подарок|лотере/i,
+          30,
+          "Yutuq yoki sovg‘a va'da qilinmoqda."
+        ],
+        [
+          /pul\s+(o['’ʻ`]?tkaz|yubor|tashla)|o['’ʻ`]?tkazib bering|перевед|переведи/i,
+          30,
+          "Pul o‘tkazish so‘ralmoqda."
+        ],
+        [
+          /blok|yopil|jarima|sud\b|prokuratura|ichki ishlar|заблок|штраф|суд\b/i,
+          25,
+          "Bloklash, jarima yoki huquqiy oqibat bilan qo‘rqitilmoqda."
+        ],
+        [
+          /tezda|shoshiling|zudlik|hozirning o'zida|oxirgi imkoniyat|\d+\s*(daqiqa|soat)(da|ichida)|срочно|немедленно/i,
+          20,
+          "Shoshirish yoki bosim o‘tkazish mavjud."
+        ],
+        [
+          /kuniga\s*\d|daromad|oson ish|uydan turib|удалённ|заработок|подработк/i,
+          25,
+          "Oson va katta daromad va'da qilinmoqda."
+        ],
+        [
+          /bank xodimi|xavfsizlik xizmati|bank xavfsizlik|operator|сотрудник банка|служба безопасности/i,
+          15,
+          "Bank yoki xizmat xodimi sifatida tanishtirilmoqda."
+        ],
+        [
+          /kripto|investitsiya|usdt|bitcoin|инвест|крипт/i,
+          15,
+          "Investitsiya yoki kripto orqali tez foyda taklif qilinmoqda."
+        ],
+        [
+          /telegram|akkaunt|account|login|parol|password|verify|verification/i,
+          15,
+          "Akkauntga kirish yoki tasdiqlash bilan bog‘liq so‘zlar mavjud."
+        ]
+      ];
+
+
+      function setMode(newMode) {
+        mode = newMode;
+        document.querySelectorAll(".tab").forEach(tab => {
+          tab.classList.toggle("active", tab.dataset.mode === mode);
+        });
+        const data = MODES[mode];
+        inputLabel.textContent = data.label;
+        input.placeholder = data.placeholder;
+        input.value = "";
+        result.innerHTML = "";
+        input.style.minHeight = mode === "msg" || mode === "helper" ? "145px" : "85px";
+        examples.innerHTML = "";
+        const label = document.createElement("span");
+        label.textContent = "Sinab ko‘ring:";
+        examples.appendChild(label);
+        data.examples.forEach(example => {
+          const button = document.createElement("button");
+          button.className = "example";
+          button.type = "button";
+          button.textContent = example[0];
+          button.onclick = () => {
+            input.value = example[1];
+            runCheck();
+          };
+          examples.appendChild(button);
+        });
+      }
+
+
+      function addFinding(arr, text, severity = "high") {
+        arr.push({ text, severity });
+      }
+
+
+      function linkCheck(raw) {
+        let value = raw.trim();
+        if (!value) return null;
+        let url;
+        try {
+          url = new URL(/^[a-z]+:\/\//i.test(value) ? value : "https://" + value);
+        } catch {
+          return null;
+        }
+        const host = url.hostname.toLowerCase().replace(/^www\./, "");
+        if (!host.includes(".")) return null;
+        let score = 0;
+        const findings = [];
+        const official = OFFICIAL.some(domain => host === domain || host.endsWith("." + domain));
+
+        if (/^\d{1,3}(\.\d{1,3}){3}$/.test(host)) {
+          score += 40;
+          addFinding(findings, "Havola domen o‘rniga IP-manzil ishlatyapti.", "high");
+        }
+        if (SHORT.includes(host)) {
+          score += 25;
+          addFinding(findings, "URL shortener ishlatilgan. Asl manzil yashirilgan bo‘lishi mumkin.", "medium");
+        }
+        if (url.protocol === "http:") {
+          score += 15;
+          addFinding(findings, "HTTPS ishlatilmagan.", "medium");
+        } else {
+          addFinding(findings, "HTTPS mavjud. Ammo HTTPS sayt halol ekanini kafolatlamaydi.", "safe");
+        }
+        if (host.includes("xn--")) {
+          score += 35;
+          addFinding(findings, "Domen IDN/Punycode ishlatyapti. O‘xshash belgilar orqali domenni taqlid qilish ehtimoli bor.", "high");
+        }
+        if (/\.(xyz|top|click|live|icu|tk|ml|ga|cf|gq|site|online|shop|vip|buzz|cyou|monster)$/i.test(host)) {
+          score += 25;
+          addFinding(findings, "Domen zonasi ehtiyotkorlik bilan tekshirilishi kerak.", "medium");
+        }
+        if ((host.match(/-/g) || []).length >= 2) {
+          score += 15;
+          addFinding(findings, "Domen nomida bir nechta chiziqcha mavjud.", "medium");
+        }
+        if (host.split(".").length >= 5) {
+          score += 15;
+          addFinding(findings, "Domen juda ko‘p bo‘limlardan tashkil topgan.", "medium");
+        }
+        if (!official) {
+          const brand = BRANDS.find(brand => host.includes(brand));
+          if (brand) {
+            score += 50;
+            addFinding(findings, `"${brand}" nomi ishlatilgan, lekin domen rasmiy domen emas.`, "high");
+          }
+          if (/(login|verify|secure|bonus|gift|prize|claim|update|confirm|tasdiq|yutuq|sovga|bepul|free)/i.test(host + url.pathname)) {
+            score += 15;
+            addFinding(findings, "URL ichida login, bonus yoki tasdiqlashga o‘xshash so‘z bor.", "medium");
+          }
+        }
+        if (!findings.length) {
+          addFinding(
+            findings,
+            official ? `Domen taniqli domenlar ro‘yxatida: ${host}.` : "Aniq xavfli belgi topilmadi.",
+            "safe"
+          );
+        }
+        return { score: Math.min(score, 100), findings, host };
+      }
+
+
+      function bankLinkCheck(raw) {
+        let value = raw.trim();
+        if (!value) return null;
+        let url;
+        try {
+          url = new URL(/^[a-z]+:\/\//i.test(value) ? value : "https://" + value);
+        } catch {
+          return null;
+        }
+        const host = url.hostname.toLowerCase().replace(/^www\./, "");
+        if (!host.includes(".")) return null;
+
+        const matchedBank = BANKS.find(b => host === b.domain || host.endsWith("." + b.domain));
+        if (matchedBank) {
+          const findings = [
+            { text: `Bu havola "${matchedBank.name}" bankining rasmiy domeniga mos keladi (${matchedBank.domain}).`, severity: "safe" },
+            { text: `Rasmiy call-center: ${matchedBank.phones.join(", ")}.`, severity: "safe" }
+          ];
+          if (url.protocol === "http:") {
+            findings.push({ text: "Eslatma: havolada HTTP ishlatilgan. Brauzerda HTTPS ekanini tekshiring.", severity: "medium" });
+            return { score: 15, findings, host };
+          }
+          return { score: 0, findings, host };
+        }
+
+        const base = linkCheck(raw) || { score: 35, findings: [], host };
+        const score = Math.max(base.score, 45);
+        addFinding(
+          base.findings,
+          `"${host}" domeni Qalqondagi O‘zbekiston banklarining rasmiy domenlari ro‘yxatida topilmadi!`,
+          "high"
+        );
+        return { score: Math.min(score, 100), findings: base.findings, host };
+      }
+
+
+      function messageCheck(text) {
+        let score = 0;
+        const findings = [];
+        RULES.forEach(rule => {
+          if (rule[0].test(text)) {
+            score += rule[1];
+            addFinding(findings, rule[2], rule[1] >= 30 ? "high" : "medium");
+          }
+        });
+        const urls = text.match(/(?:https?:\/\/)?(?:[a-z0-9-]+\.)+[a-z]{2,}(?:\/[^\s]*)?/gi) || [];
+        urls.slice(0,3).forEach(url => {
+          const checked = linkCheck(url);
+          if (!checked) return;
+          if (checked.score >= 25) {
+            score += Math.round(checked.score / 2);
+            addFinding(findings, `Xabardagi ${checked.host} havolasi shubhali.`, "high");
+          }
+        });
+        if ((text.match(/!/g) || []).length >= 3) {
+          score += 5;
+          addFinding(findings, "Ko‘p undov belgilaridan foydalanilgan.", "medium");
+        }
+        if (!findings.length) {
+          addFinding(findings, "Aniq xavfli indikator topilmadi.", "safe");
+        }
+        return { score: Math.min(score,100), findings };
+      }
+
+
+      function emailCheck(raw) {
+        const text = raw.trim();
+        const findings = [];
+        let score = 0;
+        const emailMatch = text.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i);
+        if (!emailMatch) {
+          addFinding(findings, "To‘g‘ri email manzili aniqlanmadi.", "medium");
+          return { score: 20, findings };
+        }
+        const email = emailMatch[0].toLowerCase();
+        const domain = email.split("@")[1];
+        if (/\.(xyz|top|click|live|icu|site|online|shop|vip|buzz)$/i.test(domain)) {
+          score += 30;
+          addFinding(findings, "Email domeni ehtiyotkorlik bilan tekshirilishi kerak.", "medium");
+        }
+        const freeMail = /^(gmail\.com|yahoo\.com|outlook\.com|hotmail\.com)$/i.test(domain);
+        const brand = BRANDS.find(
+          brand => domain.includes(brand) && !OFFICIAL.some(official => domain === official || domain.endsWith("." + official))
+        );
+        if (brand) {
+          score += 50;
+          addFinding(findings, `"${brand}" nomi email domenida ishlatilgan, lekin rasmiy domen emas.`, "high");
+        }
+        if (/verify|confirm|password|login|security|urgent|blocked|bonus|prize|gift|tasdiq|parol/i.test(text)) {
+          score += 20;
+          addFinding(findings, "Email matnida parol, tasdiqlash yoki shoshilinchlikka oid so‘zlar mavjud.", "medium");
+        }
+        if (freeMail) {
+          addFinding(findings, `${domain} bepul email xizmati. Bu firibgarlik degani emas, ammo kompaniya nomidan yozilgan bo‘lsa rasmiy kanal bilan solishtiring.`, "medium");
+        }
+        if (!findings.length) {
+          addFinding(findings, `Email ${domain} domenidan foydalanmoqda. Domenning rasmiyligini alohida tekshiring.`, "safe");
+        }
+        return { score: Math.min(score,100), findings };
+      }
+
+
+      function helperCheck(text) {
+        let score = 0;
+        const findings = [];
+        if (/sms|tasdiqlash kodi|verification code|otp|kod/i.test(text)) {
+          score += 40;
+          addFinding(findings, "SMS/OTP kodini so‘rashga urinish mavjud.", "high");
+        }
+        if (/bank|karta|card|kapital|payme|click|uzcard|humo/i.test(text)) {
+          score += 25;
+          addFinding(findings, "Bank yoki to‘lov xizmatiga o‘xshashlik mavjud.", "high");
+        }
+        if (/pul|o‘tkaz|yubor|transfer|payment|to‘lov/i.test(text)) {
+          score += 25;
+          addFinding(findings, "Pul yoki to‘lov so‘ralmoqda.", "high");
+        }
+        if (/telegram|akkaunt|account|login|parol|password/i.test(text)) {
+          score += 20;
+          addFinding(findings, "Akkauntni egallashga urinish belgisi bo‘lishi mumkin.", "medium");
+        }
+        if (/ish|vakansiya|job|daromad|oylik|salary/i.test(text)) {
+          score += 20;
+          addFinding(findings, "Ish yoki daromad bilan bog‘liq scam ehtimoli mavjud.", "medium");
+        }
+        if (/invest|investitsiya|bitcoin|usdt|crypto|kripto/i.test(text)) {
+          score += 20;
+          addFinding(findings, "Investitsiya yoki kripto scam ehtimoli mavjud.", "medium");
+        }
+        if (!findings.length) {
+          addFinding(findings, "Aniq scam indikatori topilmadi, ammo ehtiyotkorlik zarur.", "safe");
+        }
+        return { score: Math.min(score,100), findings };
+      }
+
+
+      function getLevel(score) {
+        if (score >= 60) {
+          return { name: "Yuqori xavf", description: "Kuchli firibgarlik indikatorlari aniqlandi.", color: "var(--danger)", icon: "⚠" };
+        }
+        if (score >= 30) {
+          return { name: "Shubhali", description: "Ehtiyot bo‘lish kerak bo‘lgan bir nechta belgi mavjud.", color: "var(--warning)", icon: "!" };
+        }
+        return { name: "Xavf belgisi kam", description: "Aniq xavfli belgilar kam topildi. Bu 100% xavfsizlik kafolati emas.", color: "var(--success)", icon: "✓" };
+      }
+
+
+      function renderResult(data) {
+        const level = getLevel(data.score);
+        result.innerHTML = "";
+        const box = document.createElement("div");
+        box.className = "result";
+        const top = document.createElement("div");
+        top.className = "result-top";
+        const title = document.createElement("div");
+        title.className = "result-title";
+        const icon = document.createElement("div");
+        icon.className = "result-icon";
+        icon.style.setProperty("--result-color", level.color);
+        icon.textContent = level.icon;
+        const titleText = document.createElement("div");
+        const h3 = document.createElement("h3");
+        h3.textContent = level.name;
+        const p = document.createElement("p");
+        p.textContent = level.description;
+        titleText.appendChild(h3);
+        titleText.appendChild(p);
+        title.appendChild(icon);
+        title.appendChild(titleText);
+
+        const score = document.createElement("div");
+        score.className = "score";
+        score.style.setProperty("--result-color", level.color);
+        const strong = document.createElement("strong");
+        strong.textContent = data.score;
+        const span = document.createElement("span");
+        span.textContent = " / 100 risk";
+        score.appendChild(strong);
+        score.appendChild(span);
+        top.appendChild(title);
+        top.appendChild(score);
+
+        const bar = document.createElement("div");
+        bar.className = "score-bar";
+        const barInner = document.createElement("i");
+        barInner.style.setProperty("--result-color", level.color);
+        bar.appendChild(barInner);
+
+        const body = document.createElement("div");
+        body.className = "result-body";
+        const heading = document.createElement("h4");
+        heading.textContent = "Nima aniqlandi?";
+        const list = document.createElement("ul");
+        list.className = "findings";
+
+        data.findings.forEach(item => {
+          const li = document.createElement("li");
+          li.className = "finding";
+          const findingIcon = document.createElement("div");
+          findingIcon.className = "finding-icon";
+          const color = item.severity === "high" ? "var(--danger)" : item.severity === "medium" ? "var(--warning)" : "var(--success)";
+          findingIcon.style.setProperty("--finding-color", color);
+          findingIcon.textContent = item.severity === "high" ? "⚠" : item.severity === "medium" ? "!" : "✓";
+          const text = document.createElement("div");
+          text.textContent = item.text;
+          li.appendChild(findingIcon);
+          li.appendChild(text);
+          list.appendChild(li);
+        });
+
+        const advice = document.createElement("div");
+        advice.className = "advice";
+        advice.style.setProperty("--result-color", level.color);
+        if (data.score >= 60) {
+          advice.textContent = "Tavsiya: javob bermang, havolani ochmang va kod, parol yoki karta ma'lumotlarini yubormang.";
+        } else if (data.score >= 30) {
+          advice.textContent = "Tavsiya: shoshilmang. Banklar bo‘limidan rasmiy havolani mustaqil ravishda tekshiring.";
+        } else {
+          advice.textContent = "Tavsiya: aniq xavf belgisi topilmadi, ammo maxfiy ma'lumotlarni yuborishdan oldin baribir tekshiring.";
+        }
+
+        body.appendChild(heading);
+        body.appendChild(list);
+        body.appendChild(advice);
+        box.appendChild(top);
+        box.appendChild(bar);
+        box.appendChild(body);
+        result.appendChild(box);
+        requestAnimationFrame(() => {
+          barInner.style.width = Math.max(data.score, 3) + "%";
+        });
+        saveRecent(data.score);
+      }
+
+
+      function runCheck() {
+        const value = input.value.trim();
+        if (!value) {
+          result.innerHTML = '<div class="recent-empty">Avval maʼlumot kiriting.</div>';
+          checkBtn.classList.remove("shake");
+          void checkBtn.offsetWidth;
+          checkBtn.classList.add("shake");
+          return;
+        }
+        checkBtn.disabled = true;
+        checkBtn.textContent = "Tahlil qilinmoqda...";
+        result.innerHTML = `
+          <div class="loading">
+            <strong>Qalqon tahlil qilmoqda...</strong>
+            <div class="loading-line"></div>
+            <div class="loading-line"></div>
+            <div class="loading-line"></div>
+          </div>
+        `;
+        setTimeout(() => {
+          let data;
+          if (mode === "msg") data = messageCheck(value);
+          if (mode === "link") {
+            data = linkCheck(value) || { score: 30, findings: [{ text: "To‘g‘ri URL formati aniqlanmadi.", severity: "medium" }] };
+          }
+          if (mode === "bank") {
+            data = bankLinkCheck(value) || { score: 30, findings: [{ text: "To‘g‘ri bank havolasi formati aniqlanmadi.", severity: "medium" }] };
+          }
+          if (mode === "email") data = emailCheck(value);
+          if (mode === "helper") data = helperCheck(value);
+          renderResult(data);
+          checkBtn.disabled = false;
+          checkBtn.textContent = "Tekshirish";
+        }, 700);
+      }
+
+
+      function saveRecent(score) {
+        let items = JSON.parse(localStorage.getItem("qalqon_recent") || "[]");
+        items.unshift({
+          mode,
+          value: input.value.trim().slice(0, 80),
+          score,
+          time: new Date().toLocaleTimeString("uz-UZ", { hour: "2-digit", minute: "2-digit" })
+        });
+        items = items.slice(0, 8);
+        localStorage.setItem("qalqon_recent", JSON.stringify(items));
+        renderRecent();
+      }
+
+
+      function renderRecent() {
+        const items = JSON.parse(localStorage.getItem("qalqon_recent") || "[]");
+        recent.innerHTML = "";
+        if (!items.length) {
+          const empty = document.createElement("div");
+          empty.className = "recent-empty";
+          empty.textContent = "Hozircha tekshiruvlar mavjud emas.";
+          recent.appendChild(empty);
+          return;
+        }
+        items.forEach(item => {
+          const row = document.createElement("div");
+          row.className = "recent-item";
+          const info = document.createElement("div");
+          info.className = "recent-info";
+          const strong = document.createElement("strong");
+          const type =
+            item.mode === "msg" ? "💬 Xabar"
+            : item.mode === "link" ? "🔗 Havola"
+            : item.mode === "bank" ? "🏦 Bank havola"
+            : item.mode === "email" ? "📧 Email"
+            : "🚨 Firibgar";
+          strong.textContent = type + " — " + item.value;
+          const span = document.createElement("span");
+          span.textContent = item.time;
+          info.appendChild(strong);
+          info.appendChild(span);
+          const score = document.createElement("div");
+          score.className = "recent-score";
+          score.textContent = item.score + "/100";
+          score.style.color = item.score >= 60 ? "var(--danger)" : item.score >= 30 ? "var(--warning)" : "var(--success)";
+          row.appendChild(info);
+          row.appendChild(score);
+          recent.appendChild(row);
+        });
+      }
+
+
+      /* PASSWORD */
+      const passwordInput = document.getElementById("passwordInput");
+      const passwordMeter = document.getElementById("passwordMeter");
+      const passwordResult = document.getElementById("passwordResult");
+      const passwordEye = document.getElementById("passwordEye");
+
+      passwordEye.addEventListener("click", () => {
+        passwordInput.type = passwordInput.type === "password" ? "text" : "password";
+        passwordEye.textContent = passwordInput.type === "password" ? "👁" : "🙈";
+      });
+
+      function passwordCheck() {
+        const value = passwordInput.value;
+        let score = 0;
+        const checks = {
+          length: value.length >= 12,
+          upper: /[A-Z]/.test(value),
+          lower: /[a-z]/.test(value),
+          number: /\d/.test(value),
+          special: /[^A-Za-z0-9]/.test(value),
+          common: !/^(123456|password|qwerty|12345678|admin|murod123)$/i.test(value)
+        };
+        Object.values(checks).forEach(ok => { if (ok) score++; });
+        const percentage = Math.round((score / 6) * 100);
+        passwordMeter.style.width = percentage + "%";
+        passwordMeter.style.background = percentage >= 80 ? "var(--success)" : percentage >= 50 ? "var(--warning)" : "var(--danger)";
+        const labels = {
+          length: "lengthCheck", upper: "upperCheck", lower: "lowerCheck",
+          number: "numberCheck", special: "specialCheck", common: "commonCheck"
+        };
+        Object.entries(checks).forEach(([key, ok]) => {
+          const el = document.getElementById(labels[key]);
+          el.classList.toggle("ok", ok);
+          el.textContent = (ok ? "✓ " : "○ ") + {
+            length: "Kamida 12 ta belgi", upper: "Katta harf", lower: "Kichik harf",
+            number: "Raqam", special: "Maxsus belgi", common: "Oddiy parol emas"
+          }[key];
+        });
+        if (!value) { passwordResult.innerHTML = ""; return; }
+        const level = percentage >= 80 ? ["🟢 Kuchli", "var(--success)"] : percentage >= 50 ? ["🟡 O‘rtacha", "var(--warning)"] : ["🔴 Zaif", "var(--danger)"];
+        passwordResult.innerHTML = `
+          <div style="margin-top:15px;font-size:20px;font-weight:800;color:${level[1]};">${level[0]}</div>
+          <div style="color:var(--muted);font-size:13px;">${percentage}/100 parol kuchi</div>
+        `;
+      }
+      passwordInput.addEventListener("input", passwordCheck);
+
+
+      /* QUIZ */
+      const quizData = [
+        { q: "Bank xodimi SMS kodni so‘rasa nima qilasiz?", options: ["Kodni aytaman", "Kodni bermayman va rasmiy kanal orqali tekshiraman", "Telegram orqali yuboraman"], answer: 1 },
+        { q: "HTTPS borligi nimani anglatadi?", options: ["Sayt 100% halol", "Ulanish HTTPS orqali ishlayapti", "Sayt virusdan himoyalangan"], answer: 1 },
+        { q: "Phishing nima?", options: ["Kompyuter o‘yini", "Ma'lumotlarni aldov orqali qo‘lga kiritishga urinish", "Antivirus"], answer: 1 },
+        { q: "Kuchli parol qanday bo‘ladi?", options: ["12345678", "Murod123", "Uzun, noyob va turli belgilar aralashmasidan iborat"], answer: 2 },
+        { q: "Shubhali link kelganda nima qilish kerak?", options: ["Darhol ochish", "Avval domenni tekshirish", "Do‘stlarga yuborish"], answer: 1 },
+        { q: "2FA nima?", options: ["Ikki bosqichli autentifikatsiya", "Ikki xil parolni bitta joyga yozish", "Internet tezligi"], answer: 0 },
+        { q: "Soxta ish taklifi nimani talab qilishi mumkin?", options: ["Oldindan pul to‘lashni", "Faqat rezyume", "Hech narsani"], answer: 0 },
+        { q: "OTP kodni kimga berish mumkin?", options: ["Bank xodimiga", "Telegramdagi administratorga", "Hech kimga"], answer: 2 },
+        { q: "URL shortener nimani yashirishi mumkin?", options: ["Haqiqiy manzilni", "Telefon IMEI'sini", "Parolni"], answer: 0 },
+        { q: "Firibgar yozsa birinchi navbatda nima qilish kerak?", options: ["U bilan tortishish", "Aloqani to‘xtatish va ma'lumot bermaslik", "SMS kodni yuborish"], answer: 1 }
+      ];
+
+      const quiz = document.getElementById("quiz");
+      let quizScore = 0;
+      let answered = 0;
+
+      function renderQuiz() {
+        quiz.innerHTML = "";
+        quizData.forEach((item, index) => {
+          const card = document.createElement("div");
+          card.className = "quiz-card";
+          const question = document.createElement("div");
+          question.className = "quiz-question";
+          question.textContent = `${index + 1}. ${item.q}`;
+          const options = document.createElement("div");
+          options.className = "quiz-options";
+          item.options.forEach((option, optionIndex) => {
+            const button = document.createElement("button");
+            button.className = "quiz-option";
+            button.type = "button";
+            button.textContent = option;
+            button.addEventListener("click", () => {
+              if (card.dataset.answered) return;
+              card.dataset.answered = "true";
+              answered++;
+              if (optionIndex === item.answer) {
+                button.classList.add("correct");
+                quizScore++;
+              } else {
+                button.classList.add("wrong");
+                options.children[item.answer].classList.add("correct");
+              }
+              if (answered === quizData.length) showQuizScore();
+            });
+            options.appendChild(button);
+          });
+          card.appendChild(question);
+          card.appendChild(options);
+          quiz.appendChild(card);
+        });
+      }
+
+      function showQuizScore() {
+        const box = document.getElementById("quizScore");
+        const finalScore = document.getElementById("finalScore");
+        const scoreText = document.getElementById("scoreText");
+        box.style.display = "block";
+        finalScore.textContent = `${quizScore}/10`;
+        if (quizScore >= 9) scoreText.textContent = "🟢 Ajoyib! Siz kiberxavfsizlik qoidalarini juda yaxshi bilasiz.";
+        else if (quizScore >= 7) scoreText.textContent = "🟡 Yaxshi! Bir nechta mavzuni yana takrorlab chiqing.";
+        else scoreText.textContent = "🔴 Kiberxavfsizlik asoslarini yana o‘rganish tavsiya qilinadi.";
+        box.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+
+
+      /* NAVIGATION */
+      document.querySelectorAll(".tab").forEach(tab => {
+        tab.addEventListener("click", () => setMode(tab.dataset.mode));
+      });
+      checkBtn.addEventListener("click", runCheck);
+      input.addEventListener("keydown", event => {
+        if (event.key === "Enter" && (event.ctrlKey || event.metaKey || mode !== "msg")) {
+          event.preventDefault();
+          runCheck();
+        }
+      });
+      menuBtn.addEventListener("click", () => navLinks.classList.toggle("show"));
+      navLinks.querySelectorAll("a").forEach(link => {
+        link.addEventListener("click", () => navLinks.classList.remove("show"));
+      });
+
+
+      /* THEME */
+      const savedTheme = localStorage.getItem("qalqon_theme");
+      if (savedTheme) document.documentElement.dataset.theme = savedTheme;
+      function updateThemeIcon() {
+        themeBtn.textContent = document.documentElement.dataset.theme === "light" ? "☾" : "☀";
+      }
+      updateThemeIcon();
+      themeBtn.addEventListener("click", () => {
+        const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+        document.documentElement.dataset.theme = next;
+        localStorage.setItem("qalqon_theme", next);
+        updateThemeIcon();
+      });
+
+      renderBanks();
+      renderQuiz();
+      setMode("msg");
+      renderRecent();
+
+    })();
+  </script>
+
+  <script>
+    (() => {
+      const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const out = document.getElementById("term");
+      const text = "$ qalqon --scan xabar.txt\n[*] Matn o‘qilmoqda...\n[*] Bank havolalari tekshirilmoqda...\n[!] SMS-kod so‘ralmoqda\n[!] Shubhali domen: bonus-example.xyz\n[!] Shoshirish belgisi topildi\n\nXULOSA: YUQORI XAVF\nTavsiya: javob bermang.";
+      let i = 0;
+      if (calm) out.textContent = text;
+      else (function type(){ out.textContent = text.slice(0, ++i); if (i < text.length) setTimeout(type, 28); })();
+      const c = document.getElementById("net"), x = c.getContext("2d");
+      let dots = [];
+      function size(){
+        c.width = innerWidth; c.height = innerHeight;
+        dots = Array.from({length: Math.min(70, innerWidth/18|0)}, () => ({x:Math.random()*c.width, y:Math.random()*c.height, a:(Math.random()-.5)*.35, b:(Math.random()-.5)*.35}));
+        draw();
+      }
+      function draw(){
+        const col = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim();
+        x.clearRect(0,0,c.width,c.height); x.fillStyle = x.strokeStyle = col;
+        dots.forEach((p,k) => {
+          x.globalAlpha = .8; x.fillRect(p.x-1.5,p.y-1.5,3,3);
+          dots.slice(k+1).forEach(q => {
+            const d = Math.hypot(p.x-q.x,p.y-q.y);
+            if (d < 130) { x.globalAlpha = (1-d/130)*.5; x.beginPath(); x.moveTo(p.x,p.y); x.lineTo(q.x,q.y); x.stroke(); }
+          });
+        });
+      }
+      function step(){
+        dots.forEach(p => { p.x+=p.a; p.y+=p.b; if(p.x<0||p.x>c.width)p.a*=-1; if(p.y<0||p.y>c.height)p.b*=-1; });
+        draw(); requestAnimationFrame(step);
+      }
+      addEventListener("resize", size); size();
+      if (!calm) step();
+    })();
+  </script>
+
+</body>
+
+</html>
